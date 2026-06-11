@@ -66,6 +66,12 @@ ssh_event(DAY + timedelta(hours=3, minutes=7), "Accepted", "marco", "10.0.0.99")
 # A3. Sudo da un utente che non lo usa mai, verso una shell
 sudo_event(DAY + timedelta(hours=16, minutes=41), "anna", "/bin/bash")
 
+# A4. Utenza dormiente: 'backup' si logga, poi silenzio per 41 giorni, poi rieccolo
+ssh_event(DAY - timedelta(days=41), "Accepted", "backup", "10.0.0.50")
+ssh_event(DAY + timedelta(hours=15, minutes=30), "Accepted", "backup", "10.0.0.50")
+
 # Output cronologico, come un log vero
 for ts, line in sorted(events, key=lambda e: e[0]):
     print(line)
+
+

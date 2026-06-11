@@ -1,4 +1,5 @@
-﻿Jun 11 03:07:00 webserver sshd[9691]: Accepted password for marco from 10.0.0.99 port 47049 ssh2
+﻿May 01 00:00:00 webserver sshd[7163]: Accepted password for backup from 10.0.0.50 port 53757 ssh2
+Jun 11 03:07:00 webserver sshd[9691]: Accepted password for marco from 10.0.0.99 port 47049 ssh2
 Jun 11 08:00:37 webserver sshd[2832]: Accepted password for marco from 10.0.0.2 port 51894 ssh2
 Jun 11 08:01:15 webserver sshd[7770]: Accepted password for marco from 10.0.0.9 port 41776 ssh2
 Jun 11 08:03:05 webserver sshd[3129]: Accepted password for anna from 10.0.0.4 port 57701 ssh2
@@ -181,6 +182,7 @@ Jun 11 15:25:12 webserver sshd[2020]: Accepted password for anna from 10.0.0.8 p
 Jun 11 15:26:01 webserver sshd[3634]: Accepted password for anna from 10.0.0.3 port 50807 ssh2
 Jun 11 15:28:40 webserver sshd[7246]: Accepted password for giovanni from 10.0.0.9 port 52651 ssh2
 Jun 11 15:29:37 webserver sshd[1601]: Accepted password for marco from 10.0.0.8 port 54903 ssh2
+Jun 11 15:30:00 webserver sshd[8432]: Accepted password for backup from 10.0.0.50 port 51170 ssh2
 Jun 11 15:30:20 webserver sshd[7745]: Accepted password for giovanni from 10.0.0.7 port 48131 ssh2
 Jun 11 15:32:40 webserver sshd[9099]: Accepted password for marco from 10.0.0.8 port 53095 ssh2
 Jun 11 15:34:34 webserver sshd[4697]: Accepted password for marco from 10.0.0.11 port 57123 ssh2
