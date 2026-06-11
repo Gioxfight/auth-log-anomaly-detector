@@ -1,0 +1,16 @@
+[project]
+name = "auth-log-anomaly-detector"
+version = "0.1.0"
+description = "CLI tool che rileva anomalie negli auth.log Linux (brute force, off-hours, dormant users, privilege escalation)"
+requires-python = ">=3.11"
+dependencies = ["pandas", "click", "rich"]
+
+[project.scripts]
+analyzer = "analyzer.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["analyzer*"]
