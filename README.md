@@ -1,8 +1,8 @@
 # auth-log-anomaly-detector
 
 CLI tool that parses Linux `auth.log` files and detects security anomalies:
-SSH brute force, off-hours logins, dormant accounts coming back to life, and
-unexpected privilege escalation.
+SSH brute force (attempted and successful), off-hours logins, dormant accounts
+coming back to life, and unexpected privilege escalation.
 
 Built as a portfolio project to explore the detection logic that sits under
 every SIEM: parse unstructured logs → structured data → detection rules → alerts.
@@ -31,6 +31,7 @@ $ analyzer scan fixtures/sample_auth.log --year 2026
 | `off_hours`    | successful login between 02:00 and 06:00 (configurable)            | medium   |
 | `dormant_user` | successful login on an account inactive for >30 days               | medium   |
 | `priv_esc`     | `sudo` from a user rarely seen using it (frequency baseline)     | critical |
+| `successful_brute_force` | successful login within 5 minutes of >10 failed SSH logins in 60s from the same IP (one alert per IP) | critical |
 
 ## Install
 
@@ -76,7 +77,7 @@ injected attacks, no false negatives and no false positives on legit noise.
 ## Tests
 
 ```bash
-pytest -v   # 7 tests: parser units, rule above/below threshold, CLI end-to-end
+pytest -v   # parser units, rules above/below threshold, CLI end-to-end
 ```
 
 ## Design decisions
@@ -95,7 +96,6 @@ pytest -v   # 7 tests: parser units, rule above/below threshold, CLI end-to-end
 
 ## Roadmap
 
-- [ ] `successful_brute_force` rule (failures burst followed by success from the same IP)
 - [ ] YAML-configurable rules and thresholds (Sigma-style)
 - [ ] GitHub Actions CI
 - [ ] GeoIP enrichment for source addresses
