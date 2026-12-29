@@ -53,6 +53,20 @@ def parse_line(line: str, year: int) -> dict | None:
     return None
 
 
+def _empty_frame() -> pd.DataFrame:
+    """Tabella senza righe, con le colonne e i tipi che le regole si aspettano."""
+    dtypes = {
+        "ts": "datetime64[us]",
+        "host": "str",
+        "service": "str",
+        "event": "category",
+        "user": "str",
+        "ip": "str",
+        "command": "str",
+    }
+    return pd.DataFrame({name: pd.Series(dtype=dtype) for name, dtype in dtypes.items()})
+
+
 def parse_file(path: str | Path, year: int | None = None) -> pd.DataFrame:
     """Legge un auth.log e restituisce un DataFrame ordinato per timestamp."""
     year = year or datetime.now().year
@@ -64,6 +78,11 @@ def parse_file(path: str | Path, year: int | None = None) -> pd.DataFrame:
             rows.append(parsed)
         elif line.strip():
             skipped += 1
+
+    if not rows:
+        df = _empty_frame()
+        df.attrs["skipped_lines"] = skipped
+        return df
 
     df = pd.DataFrame(rows)
     df["event"] = df["event"].astype("category")
